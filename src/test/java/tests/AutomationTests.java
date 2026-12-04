@@ -129,6 +129,45 @@ public class AutomationTests {
     }
 
 
+    // TEST CASE 4: Product Search
+    @Test
+    public void verifyProductSearch() {
+
+        // Open product search website
+        driver.get("https://automationexercise.com/products");
+
+        // ID Locator: Find search box
+        WebElement searchBox = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.id("search_product")
+                )
+        );
+
+        searchBox.sendKeys("Top");
+
+        // CSS Selector: Find search button
+        WebElement searchButton = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector("#submit_search")
+                )
+        );
+
+        searchButton.click();
+
+        // XPath Locator: Verify search results heading
+        WebElement searchHeading = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//h2[contains(text(),'Searched Products')]")
+                )
+        );
+
+        assertTrue(searchHeading.isDisplayed());
+
+        System.out.println("TC04: Product search test passed!");
+    }
+
+
+
     @AfterEach
     public void tearDown() {
 
